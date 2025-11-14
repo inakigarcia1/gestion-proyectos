@@ -13,5 +13,7 @@ public class Project
     
     public TeamMember Manager { get; set; } = null!;
     public ICollection<ProjectTask> Tasks { get; set; } = new List<ProjectTask>();
+    public Client? Client { get; set; }
+    public Guid? ClientId { get; set; }
 }
 

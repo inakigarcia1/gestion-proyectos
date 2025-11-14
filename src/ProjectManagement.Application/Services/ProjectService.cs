@@ -57,6 +57,7 @@ public class ProjectService : IProjectService
         project.EndDate = DateTime.Parse(dto.EndDate);
         project.TotalBudget = dto.TotalBudget;
         project.ManagerId = dto.ManagerId;
+        project.ClientId = dto.ClientId;
         project.Status = Enum.Parse<Domain.Entities.ProjectStatus>(dto.Status, true);
 
         // Validar presupuesto

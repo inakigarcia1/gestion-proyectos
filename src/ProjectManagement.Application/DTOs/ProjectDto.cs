@@ -24,6 +24,8 @@ public class ProjectDto
     
     [JsonPropertyName("manager_id")]
     public Guid ManagerId { get; set; }
+    [JsonPropertyName("client_id")]
+    public Guid ClientId { get; set; }
     
     [JsonPropertyName("status")]
     public string Status { get; set; } = string.Empty;
@@ -48,5 +50,7 @@ public class CreateProjectDto
     
     [JsonPropertyName("manager_id")]
     public Guid ManagerId { get; set; }
+    [JsonPropertyName("client_id")]
+    public Guid ClientId { get; set; }
 }
 

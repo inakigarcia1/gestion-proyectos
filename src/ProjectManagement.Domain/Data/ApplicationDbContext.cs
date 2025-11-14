@@ -14,6 +14,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Resource> Resources { get; set; }
     public DbSet<TeamMember> TeamMembers { get; set; }
     public DbSet<ResourceAssignment> ResourceAssignments { get; set; }
+    public DbSet<Client> Clients { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -30,6 +31,9 @@ public class ApplicationDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(e => e.ManagerId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(p => p.Client)
+                .WithMany();
         });
 
         // Configuración de ProjectTask
@@ -84,6 +88,13 @@ public class ApplicationDbContext : DbContext
                 .WithMany(r => r.ResourceAssignments)
                 .HasForeignKey(e => e.ResourceId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Client>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Name).HasMaxLength(100);
+            entity.HasMany(c => c.Projects).WithOne(p => p.Client);
         });
     }
 }

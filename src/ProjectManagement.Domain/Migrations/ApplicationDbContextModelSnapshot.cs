@@ -22,10 +22,29 @@ namespace ProjectManagement.Domain.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ProjectManagement.Domain.Entities.Client", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Clients");
+                });
+
             modelBuilder.Entity("ProjectManagement.Domain.Entities.Project", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ClientId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Description")
@@ -54,6 +73,8 @@ namespace ProjectManagement.Domain.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
 
                     b.HasIndex("ManagerId");
 
@@ -226,10 +247,16 @@ namespace ProjectManagement.Domain.Migrations
 
             modelBuilder.Entity("ProjectManagement.Domain.Entities.Project", b =>
                 {
+                    b.HasOne("ProjectManagement.Domain.Entities.Client", "Client")
+                        .WithMany("Projects")
+                        .HasForeignKey("ClientId");
+
                     b.HasOne("ProjectManagement.Domain.Entities.TeamMember", "Manager")
                         .WithMany()
                         .HasForeignKey("ManagerId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Client");
 
                     b.Navigation("Manager");
                 });
@@ -270,6 +297,11 @@ namespace ProjectManagement.Domain.Migrations
                     b.Navigation("Resource");
 
                     b.Navigation("Task");
+                });
+
+            modelBuilder.Entity("ProjectManagement.Domain.Entities.Client", b =>
+                {
+                    b.Navigation("Projects");
                 });
 
             modelBuilder.Entity("ProjectManagement.Domain.Entities.Project", b =>
