@@ -30,5 +30,10 @@ public class UpdateTeamMemberDtoValidator : AbstractValidator<UpdateTeamMemberDt
 
         RuleFor(x => x.Domicilio)
             .MaximumLength(500).WithMessage("El domicilio no puede exceder 500 caracteres");
+
+        RuleFor(x => x.Password)
+            .NotEmpty().WithMessage("La contraseña es requerida")
+            .MinimumLength(4).WithMessage("La contraseña debe tener al menos 4 caracteres")
+            .MaximumLength(100).WithMessage("La contraseña no puede exceder 100 caracteres");
     }
 }

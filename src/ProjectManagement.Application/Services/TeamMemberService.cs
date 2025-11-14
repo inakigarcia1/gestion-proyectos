@@ -53,6 +53,7 @@ public class TeamMemberService : ITeamMemberService
         member.Phone = dto.Phone;
         member.Email = dto.Email;
         member.Domicilio = dto.Domicilio;
+        member.Password = dto.Password;
 
         await _unitOfWork.TeamMembers.UpdateAsync(member);
         await _unitOfWork.SaveChangesAsync();

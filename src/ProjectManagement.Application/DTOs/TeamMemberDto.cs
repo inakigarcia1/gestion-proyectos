@@ -45,6 +45,8 @@ public class UpdateTeamMemberDto
 
     [JsonPropertyName("domicilio")]
     public string Domicilio { get; set; } = string.Empty;
+    [JsonPropertyName("password")]
+    public string Password { get; set; } = string.Empty;
 }
 
 public class CreateTeamMemberDto
