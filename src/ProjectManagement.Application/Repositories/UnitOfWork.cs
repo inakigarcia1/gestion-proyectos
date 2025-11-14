@@ -11,6 +11,7 @@ public class UnitOfWork : IUnitOfWork
     private IResourceRepository? _resources;
     private ITeamMemberRepository? _teamMembers;
     private IResourceAssignmentRepository? _resourceAssignments;
+    private IClientRepository? _clients;
 
     public UnitOfWork(ApplicationDbContext context)
     {
@@ -22,6 +23,7 @@ public class UnitOfWork : IUnitOfWork
     public IResourceRepository Resources => _resources ??= new ResourceRepository(_context);
     public ITeamMemberRepository TeamMembers => _teamMembers ??= new TeamMemberRepository(_context);
     public IResourceAssignmentRepository ResourceAssignments => _resourceAssignments ??= new ResourceAssignmentRepository(_context);
+    public IClientRepository Clients => _clients ??= new ClientRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

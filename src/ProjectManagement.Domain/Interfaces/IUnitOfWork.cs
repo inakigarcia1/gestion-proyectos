@@ -7,7 +7,7 @@ public interface IUnitOfWork : IDisposable
     IResourceRepository Resources { get; }
     ITeamMemberRepository TeamMembers { get; }
     IResourceAssignmentRepository ResourceAssignments { get; }
+    IClientRepository Clients { get; }
     
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
-
