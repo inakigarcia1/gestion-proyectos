@@ -1,5 +1,6 @@
 using AutoMapper;
 using ProjectManagement.Application.DTOs;
+using ProjectManagement.Application.Helpers;
 using ProjectManagement.Domain.Interfaces;
 
 namespace ProjectManagement.Application.Services;
@@ -29,6 +30,7 @@ public class TeamMemberService : ITeamMemberService
             throw new InvalidOperationException("Ya existe un miembro del equipo con ese email.");
 
         var member = _mapper.Map<Domain.Entities.TeamMember>(dto);
+        member.Password = PasswordHasher.Hash(dto.Password);
         await _unitOfWork.TeamMembers.AddAsync(member);
         await _unitOfWork.SaveChangesAsync();
         return _mapper.Map<TeamMemberDto>(member);
@@ -73,7 +75,7 @@ public class TeamMemberService : ITeamMemberService
     public async Task<TeamMemberDto> LoginAsync(LoginDto dto)
     {
         var member = await _unitOfWork.TeamMembers.GetByEmailAsync(dto.Email);
-        if (member == null || member.Password != dto.Password)
+        if (member == null || !PasswordHasher.Verify(dto.Password, member.Password))
             throw new InvalidOperationException("Credenciales Invalidas");
 
         return _mapper.Map<TeamMemberDto>(member);
